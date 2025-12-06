@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: service-six
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/service_six
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: service_six
+  flyway:
+    schemas: service_six
+    locations: classpath:db/migration
+
+zula:
+  queue:
+    auto-create-queues: true
+    queue-prefix: "zula"
+    exchange-suffix: "-exchange"
+  database:
+    auto-create-schema: true
+    schema-prefix: "zula"
+    enable-auditing: true
+    enable-flyway: true
+  swagger:
+    enabled: true
+    title: "ServiceSix API"
+    description: "ServiceSix Microservice API"
+    base-package: "com.zula.service.six"
+  monitoring:
+    enabled: true
+    application-name: "service-six"
+    enable-prometheus: true
+  security:
+    enabled: true
+    jwt-secret: ${JWT_SECRET:service-six-secret-key}
+    jwt-expiration: 86400000
+  validation:
+    enabled: true
+    fail-fast: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.zula: DEBUG
+    org.springframework.amqp: INFO
+
+# Migration naming convention: Vyyyy.MM.dd.HH.mm.ss__meaningful_name.sql
+# Example generated file: V2025.12.06.09.38.55__initial_migration.sql (update with your own name when adding new migrations)
